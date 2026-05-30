@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+template <typename T>
+int countUniqueElements(T a[], int m, T b[], int n)
+{
+    int count = 0;
+    for (int i = 0; i < m; i++)
+    {
+        bool found = true;
+        for (int j = 0; j < n; j++)
+        {
+            if (a[i] == b[j])
+            {
+                found = false;
+                break;
+            }
+        }
+        if (found)
+        {
+            count++;
+        }
+    }
+	return count;
+}
+int main()
+{
+	int a[] = { 1, 2, 3, 4, 5 };
+	int b[] = { 4, 5, 6, 7, 8 };
+	int m = sizeof(a) / sizeof(a[0]);
+	int n = sizeof(b) / sizeof(b[0]);
+    cout << "Number of unique elements in array a that are not in array b: " << countUniqueElements(a, m, b, n) << endl;
+}
